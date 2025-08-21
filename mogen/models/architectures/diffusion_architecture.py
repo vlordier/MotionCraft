@@ -77,7 +77,14 @@ class MotionDiffusion(BaseArchitecture):
         self.hand_loss_factor = hand_loss_factor
         self.face_no_loss = face_no_loss
         self.hand_no_loss = hand_no_loss
-        self.smplx_fk = SMPLX_Skeleton(device="cuda", batch=256*196)
+        # Smart device selection for Mac compatibility
+        if torch.backends.mps.is_available():
+            device = "mps"
+        elif torch.cuda.is_available():
+            device = "cuda"
+        else:
+            device = "cpu"
+        self.smplx_fk = SMPLX_Skeleton(device=device, batch=256*196)
         
         if self.inference_type != 'gt':
             self.model = build_submodule(model)

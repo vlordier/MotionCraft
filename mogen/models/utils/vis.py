@@ -479,9 +479,23 @@ class SMPLX_Skeleton:
         self, device=None, batch=64,
     ):
         # offsets = smpl_offsets
+        # Handle device selection for Mac compatibility
+        if device is None:
+            if torch.backends.mps.is_available():
+                device = "mps"
+            elif torch.cuda.is_available():
+                device = "cuda" 
+            else:
+                device = "cpu"
+        elif device == "cuda" and not torch.cuda.is_available():
+            # Fallback for Mac systems
+            if torch.backends.mps.is_available():
+                device = "mps"
+            else:
+                device = "cpu"
         self.device = device
         self.parents = smplx_parents
-        self.J = np.load("/workspace/user_code/STMoGen/mogen/models/utils/smplx_neu_J_1.npy")
+        self.J = np.load(os.path.join(os.path.dirname(__file__), "smplx_neu_J_1.npy"))
         self.J = torch.from_numpy(self.J).to(device).unsqueeze(dim=0).repeat(batch, 1, 1)
           
     def batch_rodrigues(self, rot_vecs: Tensor, epsilon: float = 1e-8,) -> Tensor:

@@ -144,3 +144,4 @@ logs/
 *process_tmp
 
 __pycache__
+pytorch3d/

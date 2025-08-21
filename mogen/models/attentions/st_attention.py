@@ -7,11 +7,29 @@ from ..utils.stylization_block import StylizationBlock
 
 from .efficient_attention import EfficientSelfAttention
 
+# Mock tutel_moe for Mac compatibility
+class MockTutelMoe:
+    """Mock implementation of tutel_moe for systems without proper tutel installation"""
+    
+    @staticmethod
+    def moe_layer(gate_type=None, experts=None, **kwargs):
+        """Mock MOE layer that returns a simple Linear layer"""
+        input_dim = kwargs.get('model_dim', 512)
+        return nn.Linear(input_dim, input_dim)
+    
+    @staticmethod  
+    def Top2Gate(**kwargs):
+        """Mock Top2Gate"""
+        return nn.Identity()
+
+# Try to import real tutel, fallback to mock if not available
 try:
     from tutel import moe as tutel_moe
     from tutel import net
 except ImportError:
-    pass
+    print("Warning: tutel not found, using mock implementation for Mac compatibility")
+    tutel_moe = MockTutelMoe()
+    net = MockTutelMoe()
 
 
 class MOE(nn.Module):
