@@ -1,0 +1,66 @@
+# Mac-compatible requirements for MotionCraft
+# This file contains dependencies that are known to work on macOS Apple Silicon
+
+# Core ML libraries
+omegaconf==2.3.0
+einops
+transformers
+scipy
+ftfy
+regex
+tqdm
+
+# Computer Vision
+opencv-contrib-python==4.8.1.78
+opencv-python==4.8.1.78
+imageio==2.31.4
+
+# Data processing
+pandas==2.3.1
+numpy>=1.23.2,<2.1  # Compatible with Apple Silicon
+matplotlib==3.7.3
+h5py==3.10.0
+PyYAML==6.0.1
+
+# Audio processing
+librosa==0.10.1
+soundfile==0.12.1
+
+# Database and storage
+lmdb==1.4.1
+pyarrow>=4.0.0  # Use newer version compatible with Apple Silicon
+
+# Text processing
+textgrid==1.5
+fasttext-wheel  # Use wheel version for better compatibility
+
+# 3D and rendering
+trimesh==3.23.5
+pyrender
+smplx
+
+# Development tools
+IPython>=8.12.3
+loguru==0.7.2
+termcolor==2.4.0
+joblib==1.3.2
+
+# Scientific computing
+scikit-learn>=1.3.2
+pickle5
+peakutils==1.3.4
+
+# CLIP model (from git)
+# Note: Install separately with: pip install git+https://github.com/openai/CLIP.git
+
+# Monitoring and logging
+wandb==0.16.0
+tensorboard
+
+# Additional utilities
+python-igraph==0.11.3
+replicate==0.15.4
+ConfigArgParse==1.7
+
+# Note: PyTorch3D needs to be installed separately from source (see MAC_SETUP.md)
+# Note: mmcv-full needs to be installed separately: pip install "mmcv-full>=1.4.2,<=1.9.0"
