@@ -68,8 +68,9 @@ Clone the repo:
 git clone https://github.com/cure-lab/MotionCraft.git
 ```
 
-We recommend you first use `conda` to create virtual environment, and install `pytorch` following [official instructions](https://pytorch.org/). For example:
+#### For Linux/CUDA Systems
 
+We recommend you first use `conda` to create virtual environment, and install `pytorch` following [official instructions](https://pytorch.org/). For example:
 
 ```
 conda create -n motioncraft python=3.9 -y
@@ -95,6 +96,24 @@ After that, you can install required packages thourgh:
 cd MotionCraft
 pip install -r requirements.txt
 ```
+
+#### For macOS (Apple Silicon M1/M2/M3/M4) 🍎
+
+For macOS users, especially those with Apple Silicon chips, we provide a dedicated setup guide and installation script:
+
+```bash
+# Quick installation
+bash install-mac.sh
+
+# Or follow the detailed guide
+```
+
+📖 **See [MAC_SETUP.md](MAC_SETUP.md) for detailed macOS installation instructions**
+
+Key differences for macOS:
+- PyTorch3D must be built from source (no CUDA dependency)
+- Uses MPS (Metal Performance Shaders) for GPU acceleration
+- Some dependencies require different versions for Apple Silicon compatibility
 
 
 
